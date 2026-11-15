@@ -18,7 +18,7 @@ python3 docs/power_budget.py
 | ESP32-H2 thu 802.15.4 | 26 mA | bảng 13 |
 | ESP32-H2 phát 802.15.4 | 36 mA @ 0 dBm, 60 mA @ 9 dBm, 140 mA @ 20 dBm | bảng 13 |
 | LIS2DH12, 1 Hz low-power | 2 µA | datasheet LIS2DH12 |
-| LDO RT9080 (Iq) | 2 µA | datasheet RT9080 |
+| LDO RT9078 (Iq) | 2 µA (tối đa 4 µA) | datasheet RT9078 |
 | Rò rỉ khác (IC sạc, diode ESD, tụ) | 1 µA | *giả định* |
 | Tự xả của cell LiPo + mạch bảo vệ | ~15 µA | *giả định* (~2 %/tháng với cell 500 mAh) |
 

@@ -43,14 +43,16 @@ python3 hardware/gen/fab_outputs.py
 ## 2. Cây nguồn
 
 ```
-USB-C VBUS 5 V ──► MCP73831 (sạc 213 mA) ──► VBAT (LiPo 1S 3,0–4,2 V) ──► RT9080-3.3 (Iq 2 µA) ──► +3V3
+USB-C VBUS 5 V ──► MCP73831 (sạc 213 mA) ──► VBAT (LiPo 1S 3,0–4,2 V) ──► RT9078-3.3 (Iq 2 µA) ──► +3V3
                                                 │                                      ├─ ESP32-H2-WROOM-02C
                                                 └─ Q1/Q2 + chia áp 1:2 ─► ADC (GPIO1)  └─ LIS2DH12 (luôn cấp điện)
 ```
 
 - **LDO thay vì buck**: hiệu suất LDO từ 3,8 V xuống 3,3 V đã ~87 %, và ở tải µA dòng tĩnh của bộ
-  nguồn mới là yếu tố quyết định. RT9080 có Iq 2 µA và chịu được 600 mA (datasheet module yêu cầu
-  nguồn cấp ≥ 350 mA).
+  nguồn mới là yếu tố quyết định. RT9078 có Iq 2 µA, dòng ra định mức 300 mA, giới hạn dòng tối
+  thiểu 350 mA, sụt áp 0,15 V ở 300 mA. Datasheet module ghi nguồn cấp nên ≥ 350 mA (dòng đỉnh
+  802.15.4 là 140 mA ở 20 dBm); firmware phát 10 dBm nên dòng đỉnh thực tế cỡ 60–80 mA, còn xa giới
+  hạn của RT9078. Cần dư hơn thì RT9080-33GJ5 (600 mA) lắp thẳng vào cùng footprint.
 - Khi pin xuống dưới ~3,4 V LDO vào vùng sụt áp, +3V3 bám theo VBAT; module làm việc tới 3,0 V.
 - LIS2DH12 không được cắt nguồn: nó phải lấy mẫu liên tục trong lúc MCU ngủ.
 - Cell LiPo phải là loại **có mạch bảo vệ (PCM)**.
@@ -124,7 +126,7 @@ với cell ≥ 400 mAh; đổi R3 nếu dùng cell khác: 10 kΩ → 100 mA, 2 k
 Chọn pad hàn thay cho đầu nối để board gọn hơn (đầu nối JST-PH chiếm khoảng 8 × 8 mm mặt trên) và
 chắc hơn khi thẻ bị rung lắc; đổi lại, thay pin phải dùng mỏ hàn.
 
-**LDO 3,3 V.** U3 RT9080-33GJ5, EN nối VBAT (luôn bật). C3 1 µF ở ngõ vào, C4 22 µF ở ngõ ra để đỡ
+**LDO 3,3 V.** U3 RT9078-33GJ5, EN nối VBAT (luôn bật). C3 1 µF ở ngõ vào, C4 22 µF ở ngõ ra để đỡ
 bước tải từ µA lên hàng chục mA khi radio bật.
 
 **MCU.** U1 ESP32-H2-WROOM-02C-H4S (4 MB flash, anten PCB). R8 kéo GPIO8 lên, R7 kéo GPIO9 lên.
@@ -152,7 +154,7 @@ LED và nút nhấn trong file đó chỉ là gợi ý ("or equivalent"), chưa 
 |---|---|---|---|
 | U1 | ESP32-H2-WROOM-02C-H4S | `badge:ESP32-H2-WROOM-02C` | 18 × 20 × 3,2 mm |
 | U2 | LIS2DH12TR | `Package_LGA:LGA-12_2x2mm_P0.5mm` | |
-| U3 | RT9080-33GJ5 | `Package_TO_SOT_SMD:TSOT-23-5` | thay thế cùng chân: XC6220B331MR-G (Iq ~8 µA), TPS7A0533PDBVR (Iq 1 µA, 200 mA) |
+| U3 | RT9078-33GJ5 | `Package_TO_SOT_SMD:TSOT-23-5` | không phải RT9078**N** (chân 4 là SNS). Thay thế cùng chân: RT9080-33GJ5 (600 mA), XC6220B331MR-G (Iq ~8 µA), TPS7A0533PDBVR (Iq 1 µA, 200 mA) |
 | U4 | MCP73831T-2ACI/OT | `Package_TO_SOT_SMD:SOT-23-5` | |
 | U5 | USBLC6-2SC6 | `Package_TO_SOT_SMD:SOT-23-6` | |
 | Q1 | AO3401A | `Package_TO_SOT_SMD:SOT-23` | P-MOSFET |
@@ -199,7 +201,7 @@ Bố trí:
         │       U1         │  ESP32-H2-WROOM-02C; mặt dưới: hàng test pad EN 3V3 GND BOOT RX TX
   14,5  ├──────────────────┤
         │ U2 cảm biến  C5/C6  D1 │  trái: LIS2DH12 + kéo lên I2C     phải: mạch đo pin Q1/Q2
-        │ U4 sạc     R14/R15  U3 │  trái: MCP73831                  phải: LDO RT9080 + C4
+        │ U4 sạc     R14/R15  U3 │  trái: MCP73831                  phải: LDO RT9078 + C4
         │           U5 ESD       │
   28    │ SW1 [  USB-C J1  ] SW2 │  mặt dưới: pad pin "+" "−" dưới cổng USB-C
    36   └──────────────────┘
@@ -270,9 +272,9 @@ gioăng. Nút nhấn hở là đường vào của tĩnh điện từ tay ngư�
 1. **Mở project trong KiCad và tự rà soát PCB**: chạy lại DRC, chạy ERC cho schematic (KiCad 7
    không có ERC dòng lệnh nên chưa chạy), xem 3D. Bố trí và đi dây do script sinh ra; DRC chỉ bảo
    đảm khoảng cách và kết nối, không thay được con mắt của người làm layout.
-2. **Thứ tự chân RT9080-33GJ5** (1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT) với datasheet Richtek. Đây là
-   thứ tự chân SOT-23-5 phổ biến của LDO và trùng với các linh kiện thay thế nêu trong BOM, nhưng
-   tôi không truy cập được datasheet Richtek để kiểm tra trực tiếp.
+2. **LDO U3**: thứ tự chân RT9078-33GJ5 (1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT) **đã đối chiếu** với
+   datasheet Richtek RT9078 DS-22 và khớp footprint. Khi mua, kiểm tra đúng mã RT9078-**33**GJ5
+   (không phải RT9078N, có chân 4 là SNS); hàng trôi nổi trên các sàn có thể là hàng nhái.
 3. **Thứ tự chân LIS2DH12** với datasheet ST. Bảng ở mục 3 khớp với symbol LIS2DE12 (cùng họ, cùng
    vỏ LGA-12) trong thư viện KiCad, nhưng tôi không tải được datasheet từ st.com.
 4. **Footprint ESP32-H2-WROOM-02C**: in tỉ lệ 1:1 và ướm với module thật. Kích thước lấy từ hình

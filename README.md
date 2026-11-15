@@ -7,7 +7,7 @@ Zigbee2MQTT với vai trò Zigbee Sleepy End Device, chạy bằng pin LiPo.
 ```
         USB-C 5 V                       3V3
    ┌──────────────┐   VBAT   ┌─────────┐      ┌──────────────────────┐   802.15.4
-   │ MCP73831     ├────┬─────┤ RT9080  ├──┬───┤ ESP32-H2-WROOM-02C   │ ))) Zigbee ──► router ──► Zigbee2MQTT ──► MQTT
+   │ MCP73831     ├────┬─────┤ RT9078  ├──┬───┤ ESP32-H2-WROOM-02C   │ ))) Zigbee ──► router ──► Zigbee2MQTT ──► MQTT
    │ sạc LiPo     │    │     │ LDO 3V3 │  │   │  GPIO4/5   I2C       │
    └──────────────┘  LiPo    └─────────┘  │   │  GPIO10    INT1 (đánh thức)
                     500 mAh               │   │  GPIO1/0   đo pin    │

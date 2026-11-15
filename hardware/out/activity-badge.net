@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/user/h2-zigbee-lis2dh12/hardware/kicad/activity-badge.kicad_sch")
-    (date "Wed Nov 11 13:04:14 2026")
+    (date "Sun Nov 15 15:08:42 2026")
     (tool "Eeschema 7.0.11+dfsg-1build4")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -561,13 +561,13 @@
       (sheetpath (names "/") (tstamps "/"))
       (tstamps "1f9bb2d6-0f2f-5805-8995-5433536f33b6"))
     (comp (ref "U3")
-      (value "RT9080-33GJ5")
+      (value "RT9078-33GJ5")
       (footprint "Package_TO_SOT_SMD:TSOT-23-5")
-      (datasheet "https://www.richtek.com/assets/product_file/RT9080/DS9080-05.pdf")
+      (datasheet "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt90/rt9078/product-data-sheets/pdf/RT9078_DS-22.pdf")
       (fields
-        (field (name "MPN") "RT9080-33GJ5"))
+        (field (name "MPN") "RT9078-33GJ5"))
       (libsource (lib "Regulator_Linear") (part "TPS7A0533PDBV") (description "200-mA Ultra-Low-Iq LDO, 3.3V, SOT-23-5"))
-      (property (name "MPN") (value "RT9080-33GJ5"))
+      (property (name "MPN") (value "RT9078-33GJ5"))
       (property (name "Sheetname") (value ""))
       (property (name "Sheetfile") (value "activity-badge.kicad_sch"))
       (property (name "ki_description") (value "200-mA Ultra-Low-Iq LDO, 3.3V, SOT-23-5"))

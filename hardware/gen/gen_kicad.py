@@ -65,10 +65,10 @@ PARTS = [
     ("U2", "LIS2DH12TR", "Sensor_Motion:LIS2DE12", "Package_LGA:LGA-12_2x2mm_P0.5mm",
      "LIS2DH12TR", "ST 3-axis accelerometer, I2C, LGA-12 2x2 mm",
      "Drawn with the pin-compatible LIS2DE12 library symbol; I2C address 0x19 (SA0 = 1)"),
-    ("U3", "RT9080-33GJ5", "Regulator_Linear:TPS7A0533PDBV", "Package_TO_SOT_SMD:TSOT-23-5",
-     "RT9080-33GJ5", "Richtek 3.3 V LDO, 600 mA, Iq 2 uA, TSOT-23-5",
-     "Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT - verify against the datasheet; same-pinout alternates: "
-     "TPS7A0533PDBV (200 mA), XC6220B331MR-G"),
+    ("U3", "RT9078-33GJ5", "Regulator_Linear:TPS7A0533PDBV", "Package_TO_SOT_SMD:TSOT-23-5",
+     "RT9078-33GJ5", "Richtek 3.3 V LDO, 300 mA (current limit >= 350 mA), Iq 2 uA, TSOT-23-5",
+     "Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT (RT9078 datasheet DS-22). Not the RT9078N: its pin 4 is SNS. "
+     "Same-pinout alternates: RT9080-33GJ5 (600 mA), TPS7A0533PDBV (200 mA), XC6220B331MR-G"),
     ("U4", "MCP73831T-2ACI/OT", "Battery_Management:MCP73831-2-OT", "Package_TO_SOT_SMD:SOT-23-5",
      "MCP73831T-2ACI/OT", "Microchip single-cell Li-Po charger, 4.20 V, SOT-23-5", ""),
     ("U5", "USBLC6-2SC6", "Power_Protection:USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
@@ -132,7 +132,7 @@ PARTS = [
 DATASHEET = {
     "U1": "https://documentation.espressif.com/esp32-h2-wroom-02c_datasheet_en.pdf",
     "U2": "https://www.st.com/resource/en/datasheet/lis2dh12.pdf",
-    "U3": "https://www.richtek.com/assets/product_file/RT9080/DS9080-05.pdf",
+    "U3": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt90/rt9078/product-data-sheets/pdf/RT9078_DS-22.pdf",
 }
 
 # LED pins: 1 = K, 2 = A.  MOSFET pins: 1 = G, 2 = S, 3 = D.
@@ -302,9 +302,9 @@ NOTES = {
             "D2 lit = charging (STAT low).  No power-path: the load stays on the battery.\n"
             "J2 = solder pads on the bottom side: pad 1 = BAT+, pad 2 = BAT-.  CHECK THE POLARITY."),
     "ldo": (2.54, 40.64,
-            "RT9080-33GJ5: Iq 2 uA, 600 mA.  EN tied to VIN (always on).\n"
-            "Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT, same as\n"
-            "TPS7A0533PDBV and XC6220B331MR-G (alternates)."),
+            "RT9078-33GJ5: Iq 2 uA, 300 mA.  EN tied to VIN (always on).\n"
+            "Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT (not RT9078N).\n"
+            "Alternates: RT9080-33GJ5, TPS7A0533PDBV, XC6220B331MR-G."),
     "vsense": (2.54, 93.98,
                "VBAT_SENSE = VBAT / 2 while VBAT_SENSE_EN (GPIO0) is high; settle >= 3 ms.\n"
                "GPIO0 low or floating (deep sleep): R11 keeps Q2 off, R10 keeps Q1 off,\n"

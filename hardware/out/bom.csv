@@ -1,7 +1,7 @@
 Ref,Qty,Value,Description,Footprint,MPN,Notes
 U1,1,ESP32-H2-WROOM-02C-H4S,"Espressif 802.15.4 / BLE module, ESP32-H2, 4 MB flash, PCB antenna",badge:ESP32-H2-WROOM-02C,ESP32-H2-WROOM-02C-H4S,Project-local symbol + footprint (datasheet v1.2 land pattern)
 U2,1,LIS2DH12TR,"ST 3-axis accelerometer, I2C, LGA-12 2x2 mm",Package_LGA:LGA-12_2x2mm_P0.5mm,LIS2DH12TR,Drawn with the pin-compatible LIS2DE12 library symbol; I2C address 0x19 (SA0 = 1)
-U3,1,RT9080-33GJ5,"Richtek 3.3 V LDO, 600 mA, Iq 2 uA, TSOT-23-5",Package_TO_SOT_SMD:TSOT-23-5,RT9080-33GJ5,"Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT - verify against the datasheet; same-pinout alternates: TPS7A0533PDBV (200 mA), XC6220B331MR-G"
+U3,1,RT9078-33GJ5,"Richtek 3.3 V LDO, 300 mA (current limit >= 350 mA), Iq 2 uA, TSOT-23-5",Package_TO_SOT_SMD:TSOT-23-5,RT9078-33GJ5,"Pinout 1=VIN 2=GND 3=EN 4=NC 5=VOUT (RT9078 datasheet DS-22). Not the RT9078N: its pin 4 is SNS. Same-pinout alternates: RT9080-33GJ5 (600 mA), TPS7A0533PDBV (200 mA), XC6220B331MR-G"
 U4,1,MCP73831T-2ACI/OT,"Microchip single-cell Li-Po charger, 4.20 V, SOT-23-5",Package_TO_SOT_SMD:SOT-23-5,MCP73831T-2ACI/OT,
 U5,1,USBLC6-2SC6,"ST USB ESD protection, SOT-23-6",Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,
 Q1,1,AO3401A,"P-channel MOSFET -30 V, SOT-23 (battery-sense high-side switch)",Package_TO_SOT_SMD:SOT-23,AO3401A,or equivalent

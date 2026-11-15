@@ -11,7 +11,7 @@ PPK2, Joulescope, Otii ...). Run:  python3 docs/power_budget.py
 I_H2_DEEP_SLEEP = 7.0    # ESP32-H2 datasheet: LP timer + LP memory on
 I_H2_LIGHT_SLEEP = 25.0  # ESP32-H2 datasheet: CPU, radio and peripherals powered down (85 if peripherals stay on)
 I_LIS2DH12 = 2.0         # LIS2DH12 datasheet: 1 Hz, low-power mode
-I_LDO_Q = 2.0            # RT9080 quiescent current
+I_LDO_Q = 2.0            # RT9078 quiescent current (typ; 4 uA max)
 I_LEAKAGE = 1.0          # ASSUMED: charger reverse leakage, ESD diodes, capacitors
 
 # --- Active currents (mA) ----------------------------------------------------
