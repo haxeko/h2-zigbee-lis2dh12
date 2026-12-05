@@ -10,6 +10,7 @@ gen_kicad.py, writes to hardware/out/:
     assembly-top.png      top side, every part coloured by type, reference + value, pin-1 / cathode marks
     assembly-bottom.png   bottom side as seen from below: battery pads, test pads
     bom-sheet.png         BOM table with the same colours, quantities and soldering notes
+    assembly-and-bom.pdf  the three sheets in one PDF, for printing
 
 Needs the Python that ships KiCad's pcbnew module and Pillow (python3-pil).
 """
@@ -27,8 +28,9 @@ import gen_kicad as G  # noqa: E402
 PCB = os.path.join(G.KICAD_DIR, G.PROJECT + ".kicad_pcb")
 OUT = G.OUT_DIR
 
-SS = 2                  # supersampling factor (drawn at SS x, then reduced: smooth edges)
-SCALE = 60              # final pixels per millimetre on the board drawings
+OUT_SCALE = 2           # output resolution multiplier: 2 = high quality (~120 px per board mm, sharp when zoomed)
+SS = 2 * OUT_SCALE      # drawing resolution; reduced by 2 on save for smooth edges
+SCALE = 60              # pixels per millimetre at OUT_SCALE = 1
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 
 # Part types: name shown in the legend, fill colour, border colour.
@@ -146,7 +148,8 @@ class Canvas:
 
     def save(self, path):
         w, h = self.img.size
-        self.img.resize((w // SS, h // SS), Image.LANCZOS).save(path, optimize=True)
+        out = self.img.resize((w * OUT_SCALE // SS, h * OUT_SCALE // SS), Image.LANCZOS)
+        out.save(path, optimize=True, dpi=(300, 300))
 
 
 G_BOARD_W = 20.0
@@ -476,6 +479,12 @@ def main():
         fn(path)
         w, h = Image.open(path).size
         print("%s  %d x %d px" % (os.path.relpath(path, os.path.dirname(G.HW)), w, h))
+    # the three sheets in one PDF for printing (300 dpi)
+    pages = [Image.open(os.path.join(OUT, n)).convert("RGB")
+             for n in ("assembly-top.png", "assembly-bottom.png", "bom-sheet.png")]
+    pdf = os.path.join(OUT, "assembly-and-bom.pdf")
+    pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=300)
+    print(os.path.relpath(pdf, os.path.dirname(G.HW)))
 
 
 if __name__ == "__main__":

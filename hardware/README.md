@@ -19,7 +19,7 @@ Board 20 × 36 mm, 4 lớp, linh kiện một mặt, cổng USB-C để sạc v�
 | `out/activity-badge.pdf` | Sơ đồ nguyên lý |
 | `out/pcb-front.pdf`, `out/pcb-back.pdf`, `out/*.png` | Bản vẽ PCB mặt trên / mặt dưới |
 | `out/activity-badge.net`, `out/bom.csv` | Netlist KiCad, BOM |
-| `out/assembly-top.png`, `out/assembly-bottom.png`, `out/bom-sheet.png` | Sơ đồ lắp ráp màu (mặt trên, mặt dưới) và bảng BOM cùng màu, có lưu ý khi hàn; sinh bằng `gen/assembly_images.py` |
+| `out/assembly-top.png`, `out/assembly-bottom.png`, `out/bom-sheet.png`, `out/assembly-and-bom.pdf` | Sơ đồ lắp ráp màu (mặt trên, mặt dưới) và bảng BOM cùng màu, có lưu ý khi hàn, độ phân giải cao (~120 px/mm, 300 dpi); PDF gộp 3 trang để in; sinh bằng `gen/assembly_images.py` |
 | `out/drc-report.txt` | Báo cáo DRC của KiCad cho PCB |
 | `out/fab/activity-badge-gerbers.zip` | Gerber X2 (4 lớp đồng, mask, paste, silkscreen, outline) + file khoan Excellon |
 | `out/fab/activity-badge-pos.csv` | Toạ độ linh kiện cho máy gắp đặt |
